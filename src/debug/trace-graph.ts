@@ -1,14 +1,38 @@
+import { Command } from '@langchain/langgraph';
 import { incidentGraph } from '../graph';
 
-const res = await incidentGraph.stream(
-  {
-    userInput: 'The API returns 500 because the database is down.',
+const config = {
+  configurable: {
+    thread_id: 'incident-001',
   },
+};
+
+const initialResult = await incidentGraph.invoke(
   {
-    streamMode: 'updates',
+    userInput: 'My API is returning HTTP 500 errors.',
   },
+  config,
 );
 
-for await (const update of res) {
-  console.log(update);
-}
+const interrupts = (
+  initialResult as typeof initialResult & {
+    __interrupt__?: {
+      id: string;
+      value: {
+        type: string;
+        question: string;
+      };
+    }[];
+  }
+).__interrupt__;
+
+console.log('Interrupt payload:', interrupts?.[0]?.value);
+
+const resumedResult = await incidentGraph.invoke(
+  new Command({
+    resume: 'Database logs show connection timeouts.',
+  }),
+  config,
+);
+
+console.log('Resumed result:', resumedResult);
