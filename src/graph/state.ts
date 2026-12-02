@@ -1,4 +1,4 @@
-import { StateSchema } from '@langchain/langgraph';
+import { StateSchema, ReducedValue } from '@langchain/langgraph';
 import { z } from 'zod';
 
 export const IncidentState = new StateSchema({
@@ -7,7 +7,9 @@ export const IncidentState = new StateSchema({
   needMoreInfo: z.boolean().default(false),
   followUpQuestion: z.string().default(''),
   diagnosis: z.string().default(''),
-  additionalInfo: z.string().default(''),
+  additionalInfo: new ReducedValue(z.string().default(''), {
+    reducer: (c: string, u: string) => (c ? `${c}\n${u}` : u),
+  }),
 });
 
 export type IncidentStateType = typeof IncidentState.State;
