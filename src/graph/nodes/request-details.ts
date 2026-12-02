@@ -1,9 +1,10 @@
 import { interrupt } from '@langchain/langgraph';
+import type { IncidentStateType } from '../state';
 
-export async function requestDetails() {
+export async function requestDetails(state: IncidentStateType) {
   const additionalInfo = interrupt({
     type: 'request_details',
-    question: 'Please provide additional incident details...',
+    question: state.followUpQuestion,
   });
 
   return {
