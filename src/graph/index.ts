@@ -12,7 +12,7 @@ const builder = new StateGraph(IncidentState)
 
   .addEdge(START, 'analyzeIncident')
   .addConditionalEdges('analyzeIncident', routeAfterAnalysis)
-  .addEdge('requestDetails', 'generateDiagnosis')
+  .addEdge('requestDetails', 'analyzeIncident')
   .addEdge('generateDiagnosis', END);
 
 const checkpointer = new MemorySaver();
