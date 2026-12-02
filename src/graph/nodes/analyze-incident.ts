@@ -13,7 +13,13 @@ export const analyzeIncident: GraphNode<IncidentStateType> = async (state) => {
     },
     {
       role: 'user',
-      content: state.userInput,
+      content: `
+        Original incident:
+        ${state.userInput}
+
+        Additional information:
+        ${state.additionalInfo || 'No additional info provided yet!'}
+      `,
     },
   ]);
 
