@@ -36,3 +36,12 @@ const resumedResult = await incidentGraph.invoke(
 );
 
 console.log('Resumed result:', resumedResult);
+
+const secondResumedResult = await incidentGraph.invoke(
+  new Command({
+    resume: 'The issue started immediately after yesterday’s deployment.',
+  }),
+  config,
+);
+
+console.log('Second resume:', secondResumedResult);
