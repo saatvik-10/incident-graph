@@ -3,7 +3,7 @@ import type { IncidentStateType } from '../state';
 import { llm } from '../../providers/llm.provider';
 import { analyzeLogPrompt } from '../../prompts/analyze-log.prompt';
 
-export const checkDatabase: GraphNode<IncidentStateType> = async (state) => {
+export const analyzeLogs: GraphNode<IncidentStateType> = async (state) => {
   console.log('Investigating Database');
 
   const res = await llm.invoke([
