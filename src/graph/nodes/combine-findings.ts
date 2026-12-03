@@ -4,7 +4,7 @@ import { llm } from '../../providers/llm.provider';
 import { combineFindingsPrompt } from '../../prompts/combine-findings.prompt';
 
 export const combineFindings: GraphNode<IncidentStateType> = async (state) => {
-  console.log('Investigating Database');
+  console.log('Combining Findings');
 
   const res = await llm.invoke([
     {
