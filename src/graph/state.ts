@@ -7,6 +7,9 @@ export const IncidentState = new StateSchema({
   needMoreInfo: z.boolean().default(false),
   followUpQuestion: z.string().default(''),
   diagnosis: z.string().default(''),
+  databaseFindings: z.string().default(''),
+  deploymentFindings: z.string().default(''),
+  logFindings: z.string().default(''),
   additionalInfo: new ReducedValue(z.string().default(''), {
     reducer: (c: string, u: string) => (c ? `${c}\n${u}` : u),
   }),
