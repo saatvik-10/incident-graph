@@ -46,12 +46,3 @@ const secondResumedResult = await incidentGraph.invoke(
 
 console.log('Second resume:', secondResumedResult);
 
-const thirdResumedResult = await incidentGraph.invoke(
-  new Command({
-    resume:
-      'API logs show repeated database connection timeout exceptions during request handling.',
-  }),
-  config,
-);
-
-console.log('Third resume:', thirdResumedResult);
