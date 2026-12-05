@@ -26,5 +26,20 @@ export const analyzeLogPrompt = `
     Do not invent log entries, stack traces, timestamps, or metrics.
     Do not claim a root cause without supporting evidence.
 
-    Return concise investigation findings.
+    Confidence represents how strongly the available evidence supports
+    the proposed explanations, NOT how certain you are that the
+    reported evidence exists.
+
+    - high: Strong direct evidence supports the explanation.
+    - medium: Some evidence supports it, but important links remain unverified.
+    - low: The explanation is largely speculative or evidence is insufficient.
+
+    Never assign high confidence to a causal explanation based only
+    on the existence of a potentially related observation.
+
+    Return concise investigation findings containing:
+    - confirmedEvidence
+    - possibleExplanations
+    - missingInformation
+    - confidence
 `;
