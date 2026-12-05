@@ -1,4 +1,5 @@
 import { ChatOpenRouter } from '@langchain/openrouter';
+import { InvestigationFindingsSchema } from '../graph/schemas/investigation-findings.schema';
 import { IncidentAnalysisSchema } from '../graph/schemas/incident-analysis.schema';
 
 export const llm = new ChatOpenRouter({
@@ -9,6 +10,13 @@ export const llm = new ChatOpenRouter({
 
 export const incidentAnalyzer = llm.withStructuredOutput(
   IncidentAnalysisSchema,
+  {
+    method: 'functionCalling',
+  },
+);
+
+export const databaseInvestigator = llm.withStructuredOutput(
+  InvestigationFindingsSchema,
   {
     method: 'functionCalling',
   },
