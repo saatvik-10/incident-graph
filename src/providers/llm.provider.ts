@@ -1,6 +1,7 @@
 import { ChatOpenRouter } from '@langchain/openrouter';
 import { InvestigationFindingsSchema } from '../graph/schemas/investigation-findings.schema';
 import { IncidentAnalysisSchema } from '../graph/schemas/incident-analysis.schema';
+import { IncidentReportSchema } from '../graph/schemas/incident-report.schema';
 
 export const llm = new ChatOpenRouter({
   model: 'openai/gpt-4o-mini',
@@ -31,6 +32,13 @@ export const logsInvestigator = llm.withStructuredOutput(
 
 export const deploymentInvestigator = llm.withStructuredOutput(
   InvestigationFindingsSchema,
+  {
+    method: 'functionCalling',
+  },
+);
+
+export const incidentReportGenerator = llm.withStructuredOutput(
+  IncidentReportSchema,
   {
     method: 'functionCalling',
   },
