@@ -21,3 +21,17 @@ export const databaseInvestigator = llm.withStructuredOutput(
     method: 'functionCalling',
   },
 );
+
+export const logsInvestigator = llm.withStructuredOutput(
+  InvestigationFindingsSchema,
+  {
+    method: 'functionCalling',
+  },
+);
+
+export const deploymentInvestigator = llm.withStructuredOutput(
+  InvestigationFindingsSchema,
+  {
+    method: 'functionCalling',
+  },
+);
