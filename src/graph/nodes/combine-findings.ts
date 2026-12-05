@@ -14,15 +14,15 @@ export const combineFindings: GraphNode<IncidentStateType> = async (state) => {
     {
       role: 'user',
       content: `
-            Database findings:
-            ${state.databaseFindings}
+        Database findings:
+        ${JSON.stringify(state.databaseFindings, null, 2)}
 
-            Deployment findings:
-            ${state.deploymentFindings}
+        Deployment findings:
+        ${JSON.stringify(state.deploymentFindings, null, 2)}
 
-            Application log findings:
-            ${state.logFindings}
-            `,
+        Application log findings:
+        ${JSON.stringify(state.logFindings, null, 2)}
+      `,
     },
   ]);
 
