@@ -1,4 +1,5 @@
 import { StateSchema, ReducedValue } from '@langchain/langgraph';
+import { InvestigationFindingsSchema } from './schemas/investigation-findings.schema';
 import { z } from 'zod';
 
 export const IncidentState = new StateSchema({
@@ -7,7 +8,7 @@ export const IncidentState = new StateSchema({
   needMoreInfo: z.boolean().default(false),
   followUpQuestion: z.string().default(''),
   diagnosis: z.string().default(''),
-  databaseFindings: z.string().default(''),
+  databaseFindings: InvestigationFindingsSchema,
   deploymentFindings: z.string().default(''),
   logFindings: z.string().default(''),
   additionalInfo: new ReducedValue(z.string().default(''), {
