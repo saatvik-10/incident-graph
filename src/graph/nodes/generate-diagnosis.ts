@@ -1,10 +1,34 @@
 import type { GraphNode } from '@langchain/langgraph';
 import type { IncidentStateType } from '../state';
+import { incidentReportGenerator } from '../../providers/llm.provider';
+import { generateDiagnosisPrompt } from '../../prompts/generate-diagnosis.prompt';
 
-export const generateDiagnosis: GraphNode<IncidentStateType> = (state) => {
+export const generateDiagnosis: GraphNode<IncidentStateType> = async (
+  state,
+) => {
   console.log('Generating diagnosis...');
 
+  const report = await incidentReportGenerator.invoke([
+    {
+      role: 'system',
+      content: generateDiagnosisPrompt,
+    },
+    {
+      role: 'user',
+      content: `
+        Original incident:
+        ${state.userInput}
+
+        Additional information:
+        ${state.additionalInfo}
+
+        Investigation synthesis:
+        ${state.analysis}
+      `,
+    },
+  ]);
+
   return {
-    diagnosis: `Based on the analysis: ${state.analysis}`,
+    diagnosis: JSON.stringify(report, null, 2),
   };
 };
