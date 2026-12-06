@@ -25,6 +25,15 @@ export const checkDatabasePrompt = `
     Never assign high confidence to a causal explanation based only
     on the existence of a potentially related observation.
 
+    Additional confidence rule:
+    - If database behavior is observed but its connection to the
+      reported incident is not established, confidence must be
+      medium or low.
+    - High confidence requires direct evidence supporting the
+      proposed explanation, not merely evidence of a database issue.
+    - If the causal relationship remains unverified, explicitly
+      mention this in missingInformation.
+
     Return a concise investigation finding containing:
     - confirmedEvidence
     - possibleExplanations
