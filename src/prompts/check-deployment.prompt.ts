@@ -12,6 +12,12 @@ export const checkDeploymentPrompt = `
     - Server availability and resource issues
     - Deployment pipeline failures
 
+    Evidence classification:
+    - Treat the incident description and findings from other investigators as contextual information, not deployment evidence.
+    - Only classify deployment or infrastructure observations as confirmedEvidence when they are explicitly provided.
+    - Do not convert missing deployment information into evidence of a deployment-related problem.
+
+
     Use only the information provided.
     Distinguish confirmed evidence from possible explanations.
     Do not invent deployment events, configuration changes, metrics, or root causes.
