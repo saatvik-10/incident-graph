@@ -68,5 +68,11 @@ Return a structured, concise incident analysis with these sections:
 - Otherwise describe them as co-occurring observations and
   explicitly state that their relationship is unverified.
 
+Important:
+
+- Do not treat agreement between investigators as independent corroboration when their conclusions rely on the same underlying evidence.
+- Distinguish independent evidence from repeated interpretations of the same observation.
+- Do not increase confidence merely because multiple investigators propose the same explanation.
+
 Keep the analysis factual, concise, and technically precise.
 `;
