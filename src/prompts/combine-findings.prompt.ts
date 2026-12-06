@@ -61,5 +61,12 @@ Return a structured, concise incident analysis with these sections:
 4. Remaining Uncertainties
    List the missing information and additional evidence needed to establish the root cause.
 
+- Do not describe two observations as correlated merely because
+  they appear in the same incident.
+- Establish correlation only when supporting evidence exists,
+  such as matching timestamps, request traces, or relevant metrics.
+- Otherwise describe them as co-occurring observations and
+  explicitly state that their relationship is unverified.
+
 Keep the analysis factual, concise, and technically precise.
 `;
