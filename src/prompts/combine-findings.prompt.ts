@@ -46,24 +46,42 @@ Evidence and reasoning rules:
    - Prioritize evidence over speculation.
 
 6. Independent evidence:
-   - Agreement between investigators is not independent corroboration
-     when they rely on the same underlying information.
-   - Do not increase confidence because multiple investigators
-     repeat the same hypothesis.
+   - Agreement between investigators is not independent corroboration when they rely on the same underlying information.
+   - Do not increase confidence because multiple investigators repeat the same hypothesis.
    - Distinguish independent observations from repeated interpretations.
 
 7. Incident context:
-   - Treat information explicitly provided in the original incident
-     description as reported incident facts.
-   - Keep reported incident facts separate from independently
-     observed technical evidence.
-   - Do not claim that an incident fact was verified through logs
-     unless logs actually establish it.
+   - Treat information explicitly provided in the original incident description as reported incident facts.
+   - Keep reported incident facts separate from independently observed technical evidence.
+   - Do not claim that an incident fact was verified through logs unless logs actually establish it.
 
 8. Hypothesis deduplication:
    - Consolidate duplicate or substantially overlapping explanations.
-   - Do not list the same underlying hypothesis multiple times
-     merely because different investigators proposed it.
+   - Do not list the same underlying hypothesis multiple times merely because different investigators proposed it.
+
+
+9. Source attribution and evidence integrity:
+
+   - The original incident description is a source of reported incident facts, not independently verified technical evidence.
+   - Preserve the distinction between:
+     a. Reported incident facts
+     b. Confirmed technical evidence
+     c. Hypotheses
+     d. Missing information
+   - Never attribute an observation to application logs,deployment records, or database logs unless that investigator explicitly provided it as confirmed evidence.
+   - If logFindings.confirmedEvidence is empty, do not claim that application logs confirmed or reported anything.
+   - Do not describe an incident fact as inferred when it was explicitly stated in the original incident description.
+   - Do not describe repeated hypotheses as consistent observations or independent corroboration.
+
+10. Causal language:
+   - Do not use phrases such as "likely due to", "caused by", or "contributing to" unless evidence supports the causal link.
+   - When causality is unverified, use language such as "may be related to" or "is a hypothesis".
+   - The presence of a database timeout and a reported HTTP 500 error does not establish that one caused the other.
+
+11. Synthesis discipline:
+   - Do not force a supported relationship section to contain a relationship when none has been established.
+   - Explicitly state when no relationships are independently supported by evidence.
+   - Separate reported incident facts from confirmed technical observations in the final synthesis.
 
 Return a structured, concise incident analysis with these sections:
 
