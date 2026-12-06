@@ -12,5 +12,12 @@ export const generateDiagnosisPrompt = `
     - Recommend practical next steps based on the identified gaps.
     - Do not treat missing information as evidence of a failure.
 
+    Confidence calibration:
+    - high: Multiple strong pieces of evidence establish the explanation and its relationship to the incident.
+    - medium: Relevant evidence exists, but important causal relationships remain unverified.
+    - low: Evidence is sparse, indirect, or largely speculative.
+
+    If confirmedRootCause is null because causality is unestablished, do not assign high overallConfidence.
+
     Produce a concise, technically accurate incident report.
 `;
