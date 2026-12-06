@@ -45,6 +45,26 @@ Evidence and reasoning rules:
    - Do not introduce technical claims that are absent from the supplied findings.
    - Prioritize evidence over speculation.
 
+6. Independent evidence:
+   - Agreement between investigators is not independent corroboration
+     when they rely on the same underlying information.
+   - Do not increase confidence because multiple investigators
+     repeat the same hypothesis.
+   - Distinguish independent observations from repeated interpretations.
+
+7. Incident context:
+   - Treat information explicitly provided in the original incident
+     description as reported incident facts.
+   - Keep reported incident facts separate from independently
+     observed technical evidence.
+   - Do not claim that an incident fact was verified through logs
+     unless logs actually establish it.
+
+8. Hypothesis deduplication:
+   - Consolidate duplicate or substantially overlapping explanations.
+   - Do not list the same underlying hypothesis multiple times
+     merely because different investigators proposed it.
+
 Return a structured, concise incident analysis with these sections:
 
 1. Key Findings
