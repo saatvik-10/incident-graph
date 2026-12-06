@@ -39,4 +39,20 @@ export const checkDatabasePrompt = `
     - possibleExplanations
     - missingInformation
     - confidence
+
+    Return findings using the following exact structure:
+
+    {
+      "confirmedEvidence": ["string"],
+      "possibleExplanations": ["string"],
+      "missingInformation": ["string"],
+      "confidence": "low | medium | high"
+    }
+
+    Strict output requirements:
+    - All three list fields MUST be arrays of strings.
+    - Even when there is only one item, return an array.
+    - If there are no items, return an empty array [].
+    - Never return a plain string for an array field.
+    - confidence MUST be exactly one of: low, medium, high.
 `;
