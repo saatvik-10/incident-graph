@@ -4,7 +4,7 @@ import { IncidentAnalysisSchema } from '../graph/schemas/incident-analysis.schem
 import { IncidentReportSchema } from '../graph/schemas/incident-report.schema';
 
 export const llm = new ChatOpenRouter({
-  model: 'openai/gpt-4o-mini',
+  model: 'nvidia/nemotron-3.5-super-vl:free',
   temperature: 0,
   apiKey: process.env.OPENROUTER_API_KEY!,
 });
