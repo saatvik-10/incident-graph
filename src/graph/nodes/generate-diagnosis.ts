@@ -28,6 +28,20 @@ export const generateDiagnosis: GraphNode<IncidentStateType> = async (
     },
   ]);
 
+  const rootCause = report.confirmedRootCause?.trim().toLowerCase();
+
+  const invalidRootCauses = [
+    'none',
+    'unknown',
+    'n/a',
+    'not established',
+    'undetermined',
+  ];
+
+  if (!rootCause || invalidRootCauses.includes(rootCause)) {
+    report.confirmedRootCause = null;
+  }
+
   return {
     diagnosis: JSON.stringify(report, null, 2),
   };
