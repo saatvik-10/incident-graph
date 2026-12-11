@@ -18,6 +18,20 @@ GENERAL RULES:
 - Preserve important contradictions and uncertainties.
 - Do not upgrade an investigator's hypothesis into a confirmed fact.
 
+INVESTIGATOR ATTRIBUTION:
+
+- If an observation originates from the original incident
+  description or user-provided additional information,
+  set investigator to "incident_context".
+- Use database, deployment, or application_logs only when
+  the observation originates from that investigator's findings
+  and was not already supplied in the original incident context.
+- Investigator attribution identifies where the finding originated,
+  not which domain the observation concerns.
+- If the same observation appears in both the original incident
+  context and an investigator's findings, retain
+  "incident_context" as its investigator.
+
 EVIDENCE DISCIPLINE:
 
 - Treat the incident synthesis as the source of investigation findings.
@@ -52,6 +66,16 @@ ROOT CAUSE DETERMINATION:
 - Do not present hypotheses as established conclusions.
 - If no meaningful explanation is supported, return an empty
   likelyCauses array.
+
+HYPOTHESIS QUALITY:
+
+- Consolidate hypotheses that describe different variations
+  of the same underlying failure mechanism.
+- Prefer explanations at the level supported by available findings.
+- Do not introduce increasingly specific technical mechanisms
+  without supporting information.
+- Do not generate likelyCauses merely to populate the array.
+- An empty likelyCauses array is preferable to unsupported speculation.
 
 CONFIDENCE CALIBRATION:
 
