@@ -25,6 +25,11 @@ export const checkDatabasePrompt = `
     technical evidence.
   - Preserve the meaning of the original claim.
   - Do not present reported observations as verified findings.
+  - Include only observations relevant to your assigned
+    investigation domain.
+  - Do not copy unrelated claims from the original incident description.
+  - Preserve the original meaning without expanding or reinterpreting
+    the reported observation.
 
   2. Verified evidence:
   - Only include observations directly supported by actual

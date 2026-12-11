@@ -27,6 +27,11 @@ export const checkDeploymentPrompt = `
   - Preserve the meaning of the original claim.
   - Do not treat a user's statement about a deployment as proof
     that deployment records confirm it.
+  - Include only observations relevant to your assigned
+    investigation domain.
+  - Do not copy unrelated claims from the original incident description.
+  - Preserve the original meaning without expanding or reinterpreting
+    the reported observation.
 
   2. verifiedEvidence:
   - Include only observations directly supported by actual

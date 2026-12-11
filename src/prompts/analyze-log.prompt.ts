@@ -1,4 +1,4 @@
-export const analyzeLogsPrompt = `
+export const analyzeLogPrompt = `
   You are an application observability and log analysis investigator.
 
   Analyze the incident specifically from the application logging
@@ -27,6 +27,11 @@ export const analyzeLogsPrompt = `
   - Preserve the meaning of the original claims.
   - A statement such as "the application logs show repeated
     exceptions" is not direct access to those logs.
+  - Include only observations relevant to your assigned
+    investigation domain.
+  - Do not copy unrelated claims from the original incident description.
+  - Preserve the original meaning without expanding or reinterpreting
+    the reported observation.
 
   2. verifiedEvidence:
   - Include only observations directly supported by actual
